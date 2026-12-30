@@ -429,7 +429,7 @@ function openProduct(id, img=0){
       ${p.en?`<span class="name-en">${p.en}</span>`:""}
       <span class="price" style="font-size:15px">${money(p.price)}</span>
       <p class="desc">${p.desc}</p>
-      <div class="specs"><span>物料 · ${p.material||"—"}</span><span>尺寸 · ${p.size||"—"}</span><span>庫存 · ${p.stock>0?p.stock+" 件":"售完"}</span></div>
+      <div class="specs"><span>尺寸 · ${p.size||"—"}</span><span>庫存 · ${p.stock>0?p.stock+" 件":"售完"}</span></div>
       <button class="btn" data-add="${p.id}" ${canAdd?"":"disabled"}>${p.stock<=0?"已售完":canAdd?"加入購物袋":"已達庫存上限"}</button>
     </div>`;
   show("#modal");
