@@ -136,7 +136,12 @@ footer .pays{display:flex;flex-wrap:wrap;gap:10px;font-family:var(--f-mono)}
 /* product modal */
 .modal{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));pointer-events:none;opacity:0;transition:opacity .5s}
 .modal.on{opacity:1;pointer-events:auto}
-.sheet{background:var(--surface);width:min(880px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr}
+.sheet{position:relative;background:var(--surface);width:min(880px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr}
+.mclose{position:sticky;top:12px;z-index:3;grid-column:1/-1;grid-row:1;justify-self:end;align-self:start;margin:12px 12px -56px 0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;font-size:18px;line-height:1;color:var(--ink);cursor:pointer;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.mclose:hover{background:var(--surface)}
+.gallery .badge{right:auto;left:10px}
 @media (max-width:700px){.sheet{grid-template-columns:1fr}}
 .gallery{display:grid;gap:6px;align-content:start}
 .gallery .ph{aspect-ratio:1}
@@ -416,7 +421,7 @@ const T = {
     sent:e=>`✓ 訂單已傳送給店主，確認電郵已寄到 ${e}（如未收到請檢查垃圾郵件）。`, sentOwner:"✓ 訂單已自動傳送給店主。", sendFail:"訂單未能自動傳送，請按「複製訂單內容」再 DM IG 或 email 給我們。",
     copied:"已複製訂單內容", copyManual:"請長按複製已選取的文字",
     oOrder:"訂單", oShip:"運費", oTotal:"總數", oName:"姓名", oPhone:"電話", oEmail:"電郵", oPay:"付款", oNote:"備註", oAddr:"地址",
-    sfTitle:"選擇自提點", cancel:"取消", confirm:"確認", colReg:"區域", colDist:"地區", colSt:"順豐站", station:"順豐站" },
+    sfTitle:"選擇自提點", closeP:"關閉", cancel:"取消", confirm:"確認", colReg:"區域", colDist:"地區", colSt:"順豐站", station:"順豐站" },
   en:{ navAria:"Main menu", navSub:"Subculture", navDream:"Dreamcore", navAbout:"About", navContact:"Contact", openBag:"Open bag", bag:"Bag",
     explore:"Explore the collection", aboutH:"About", contactH:"Contact", heroAlt:"soso hand-drawn illustration: a horned girl in black and white",
     shipLine:f=>`Shipped by SF Express · free shipping over ${f}`, copy:y=>`© ${y} soso · handmade · every piece in limited numbers`,
@@ -434,7 +439,7 @@ const T = {
     sent:e=>`✓ Order sent to the shop. A confirmation has been emailed to ${e} (check your spam folder if you can't find it).`, sentOwner:"✓ Order sent to the shop.", sendFail:"Your order could not be sent automatically. Tap \"Copy order details\" and DM us on IG or email us.",
     copied:"Order details copied", copyManual:"Press and hold to copy the selected text",
     oOrder:"Order", oShip:"Shipping", oTotal:"Total", oName:"Name", oPhone:"Phone", oEmail:"Email", oPay:"Payment", oNote:"Note", oAddr:"Address",
-    sfTitle:"Choose pickup point", cancel:"Cancel", confirm:"Confirm", colReg:"Region", colDist:"District", colSt:"SF station", station:" SF Station" }
+    sfTitle:"Choose pickup point", closeP:"Close", cancel:"Cancel", confirm:"Confirm", colReg:"Region", colDist:"District", colSt:"SF station", station:" SF Station" }
 };
 const tx = (k,...a) => { const v = T[LANG][k] ?? T.zh[k]; return typeof v==="function" ? v(...a) : v; };
 const SF_EN = { "香港島":"Island","九龍":"Kowloon","新界":"N.T.","中西區":"Central/West","灣仔區":"Wan Chai","東區":"Eastern","南區":"Southern",
@@ -495,12 +500,12 @@ function openProduct(id, img=0){
   const canAdd = p.stock>0 && inCart<p.stock;
   const media = [...(p.images||[]).map(s=>({t:"img",s})), ...(p.video?[{t:"vid",s:p.video}]:[])];
   $("#sheet").innerHTML = `
+    <button class="mclose" data-close aria-label="${tx("closeP")}">✕</button>
     <div class="gallery">
       <div class="ph">${media[img] && media[img].t==="vid" ? `<video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"><source src="${media[img].s}" type="video/mp4"><source src="${media[img].s.replace(/\.mp4$/,".webm")}" type="video/webm"></video>` : pic(p,img)}${badge(p)}</div>
       ${media.length>1?`<div class="thumbs">${media.map((m,i)=>`<button data-thumb="${i}" data-pid="${p.id}" aria-current="${i===img}" aria-label="${m.t==="vid"?tx("video"):tx("photo",i+1)}">${m.t==="vid"?`<span class="vthumb">▶</span>`:`<img src="${m.s}" alt="">`}</button>`).join("")}</div>`:""}
     </div>
     <div class="detail">
-      <button class="close" data-close>CLOSE ✕</button>
       ${p.name?`<span class="code">${p.code}</span>`:""}
       <h3 id="mTitle">${p.name||p.code}</h3>
       ${p.en?`<span class="name-en">${p.en}</span>`:""}
