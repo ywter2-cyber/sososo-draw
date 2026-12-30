@@ -151,22 +151,38 @@ textarea{min-height:60px;resize:vertical}
 .pay-opt label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px}
 .pay-opt input{width:auto}
 .note{font-size:12px;color:var(--ink-soft);background:var(--bg);padding:12px;white-space:pre-line;font-family:var(--f-mono);line-height:1.6;overflow-wrap:anywhere}
-/* 順豐站滾輪 */
-.sfpick{display:grid;gap:8px}
-.sfpick-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--ink-soft)}
-.wheels{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:2px;background:var(--bg);border:1px solid var(--line);
-  -webkit-mask-image:linear-gradient(#0000,#000 28%,#000 72%,#0000);mask-image:linear-gradient(#0000,#000 28%,#000 72%,#0000)}
-.wheel-band{position:absolute;left:6px;right:6px;top:50%;height:38px;transform:translateY(-50%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);pointer-events:none}
-.wheel{height:190px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding-block:76px;perspective:420px;outline:none;-webkit-overflow-scrolling:touch}
+/* 順豐自提點：iOS 式滾輪 */
+.sfbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--ink);cursor:pointer;min-height:48px}
+.sfbtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfbtn.empty span{color:var(--ink-soft)}
+.sfbtn i{font-style:normal;color:var(--ink-soft);flex:none}
+.sfsum{font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.sfsum b{font-family:var(--f-mono);font-weight:500;color:var(--ink);margin-right:6px}
+.linkish{background:none;border:0;padding:0;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;font-size:12px;cursor:pointer;justify-self:start}
+.sfveil{position:fixed;inset:0;background:var(--shade);z-index:40;opacity:0;pointer-events:none;transition:opacity .35s}
+.sfveil.on{opacity:1;pointer-events:auto}
+.sfsheet{position:fixed;left:0;right:0;bottom:0;z-index:41;margin-inline:auto;max-width:520px;background:var(--surface);border-radius:20px 20px 0 0;
+  padding:14px max(14px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.sfsheet.on{transform:none}
+.sfhead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:6px}
+.sfhead h4{margin:0;text-align:center;font-size:15px;font-weight:500;letter-spacing:.06em}
+.sfx,.sfok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;cursor:pointer;border:0}
+.sfx{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.sfok{background:var(--accent);color:var(--surface);justify-self:end}
+.sfcols{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,1.9fr);font-size:11px;color:var(--ink-soft);text-align:center;letter-spacing:.1em;padding-inline:8px}
+.wheels{position:relative;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,1.9fr);
+  -webkit-mask-image:linear-gradient(#0000,#000 30%,#000 70%,#0000);mask-image:linear-gradient(#0000,#000 30%,#000 70%,#0000)}
+.wheel-band{position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%);border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,transparent);pointer-events:none}
+.wheel{height:240px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding-block:100px;perspective:360px;outline:none;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .wheel::-webkit-scrollbar{display:none}
-.wheel:focus-visible{box-shadow:inset 0 0 0 1px var(--accent)}
-.wi{height:38px;display:flex;align-items:center;justify-content:center;gap:6px;scroll-snap-align:center;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:8px;cursor:pointer;transform-origin:center;will-change:transform,opacity;user-select:none}
-.wi small{font-size:10px;color:var(--ink-soft);letter-spacing:.08em}
+.wheel:focus-visible{box-shadow:inset 0 0 0 1px var(--accent);border-radius:10px}
+.wi{height:40px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:19px;color:var(--ink);white-space:nowrap;padding-inline:6px;cursor:pointer;transform-origin:center;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
 .wi span{overflow:hidden;text-overflow:ellipsis}
-.sfpick-detail{font-size:12px;line-height:1.7;color:var(--ink-soft);background:var(--bg);padding:10px 12px;min-height:3.4em}
-.sfpick-detail b{color:var(--ink);font-weight:500;font-family:var(--f-mono);letter-spacing:.06em;margin-right:6px}
-.linkish{background:none;border:0;padding:0;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;font-size:12px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.wi{transform:none!important}}
+.wheel.st .wi{font-size:16px;justify-content:flex-start;padding-left:10px}
+.sfdetail{font-size:12px;line-height:1.7;color:var(--ink-soft);padding:10px 4px 0;min-height:4.2em}
+.sfdetail b{font-family:var(--f-mono);font-weight:500;color:var(--ink);margin-right:6px}
+@media (prefers-reduced-motion:reduce){.wi{transform:none!important}.sfsheet{transition:none}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:12px;padding:8px 16px;letter-spacing:.1em;z-index:30;opacity:0;transition:opacity .4s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -228,6 +244,17 @@ textarea{min-height:60px;resize:vertical}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="sheet"></div>
 </div>
 
+<div class="sfveil" id="sfVeil"></div>
+<div class="sfsheet" id="sfSheet" role="dialog" aria-modal="true" aria-labelledby="sfTitle" aria-hidden="true">
+  <div class="sfhead"><button type="button" class="sfx" id="sfCancel" aria-label="取消">✕</button><h4 id="sfTitle">選擇自提點</h4><button type="button" class="sfok" id="sfConfirm" aria-label="確認">✓</button></div>
+  <div class="sfcols"><span>區域</span><span>地區</span><span>順豐站</span></div>
+  <div class="wheels"><div class="wheel-band"></div>
+    <div class="wheel" id="wReg" tabindex="0" role="listbox" aria-label="區域"></div>
+    <div class="wheel" id="wDist" tabindex="0" role="listbox" aria-label="地區"></div>
+    <div class="wheel st" id="wStation" tabindex="0" role="listbox" aria-label="順豐站"></div>
+  </div>
+  <div class="sfdetail" id="sfDetail" aria-live="polite"></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -343,8 +370,8 @@ const SHOP = {
 /* ======================== 設定完 ======================== */
 
 /* 香港順豐站（資料來源：順豐速運香港官方「全港順豐站」列表 2026；已剔除只限寄件嘅站）
-   格式：[大區, 地區, [[點碼, 站名, 地址], ...]] */
-const SF_POINTS = [["香港島","上環",[["852M","上環文樂商廈","香港島中西區中上環文咸東街91號文樂商業大廈地下A號舖"],["852MD","上環嘉安大廈","香港島中西區上環新街市街15-27號，干諾道西8-14號嘉安大廈地下15號舖"]]],["香港島","中環",[["852MB","中環勝基中心","香港島中西區中環皇后大道中208號勝基中心地下D舖"]]],["香港島","西營盤",[["852MA","西營盤兆祥坊","香港島中西區西營盤朝光街4A號兆祥坊A2地下"]]],["香港島","堅尼地城",[["852Z502","西環恒裕大廈","香港島中西區西環堅尼地城加多近街45-55號恒裕大廈地下3及4號舖"],["852Z501","西環曉暉大廈","香港島中西區西環卑路乍街1L-1Q號曉暉大廈地下1號"]]],["香港島","炮台山",[["852P","炮台山海城洋樓","香港島東區炮台山威非路道1-1B號,電氣道141-155號海城洋樓地下E舖"]]],["香港島","柴灣",[["852PB","柴灣益高工廈","香港島東區柴灣嘉業街10號益高工業大廈地下B室"],["852PCL","柴灣國貿中心","香港島東區柴灣祥利街29號國貿中心5樓1室"]]],["香港島","筲箕灣",[["852PC","筲箕灣新高聲工廈","香港島東區筲箕灣阿公岩村道6號新高聲工業大廈地下1號舖"],["852PAL","筲箕灣天悅廣場","香港島東區筲箕灣南康街17號天悅筲箕灣廣場1樓1142及1143號舖"]]],["香港島","小西灣",[["852Z552","小西灣富景花園","香港島東區小西灣小西灣道18號富景花園商場1樓173號舖&128號舖"]]],["香港島","北角",[["852PD","北角錦屏街","香港島東區北角錦屏街59&61號東發大廈D座地下19&20號舖"],["852PDL","北角國都廣場","香港島東區北角英皇道255號國都廣場2樓202及203號舖"],["852NPTM","北角豐富商場","香港島東區北角英皇道480號豐富商場地下8號舖"]]],["香港島","西灣河",[["852PGL","西灣河興民街","香港島東區西灣河興民街28-36號地下E舖A部份"]]],["香港島","灣仔",[["852T","灣仔文石大廈","香港島灣仔區灣仔謝斐道404-406號文石大廈地下A及B號舖"],["852TA","灣仔莊士敦大樓","香港島灣仔區灣仔聯發街9, 11-13號莊士敦大樓地下D舖"],["852TC","灣仔謝菲道","香港島灣仔區灣仔謝菲道182號地下"]]],["香港島","銅鑼灣",[["852TD","銅鑼灣希雲街","香港島灣仔區銅鑼灣希雲街15號地下"]]],["香港島","黃竹坑",[["852TB","黃竹坑益年工廈","香港島南區黃竹坑香業道6號及業發街6號益年工業大廈地下A2號舖"],["852TE","黃竹坑保濟工廈","香港島南區黃竹坑黃竹坑道28號保濟工業大廈地下A室"]]],["香港島","香港仔",[["852TAL","香港仔富嘉工廈","香港島南區香港仔大道234號富嘉工業大廈9樓6室"],["852TBL","香港仔華富邨華安樓","香港島南區薄扶林華富道18號華富（一）邨華安樓119號舖"]]],["香港島","鴨脷洲",[["852TCL","鴨脷洲利是大廈","香港島南區鴨脷洲大街57-63號利是大廈地下A舖"],["852Z601","鴨脷洲海怡西商場","香港島南區鴨脷洲海怡路12A號海怡西商場209D舖"]]],["九龍","新蒲崗",[["852J","新蒲崗福和工廈","九龍黃大仙區新蒲崗雙喜街5號福和工業大廈地下"]]],["九龍","黃大仙",[["852HAL","黃大仙豪苑","九龍黃大仙區黃大仙龍翔道110號豪苑地下29A舖"],["852HCL","黃大仙竹園廣場","九龍黃大仙區黃大仙竹園路15號竹園南邨竹園廣場2樓S215A舖"]]],["九龍","慈雲山",[["852Z402","慈雲山中心","九龍黃大仙區慈雲山毓華街23號慈雲山中心4樓410B舖"]]],["九龍","佐敦",[["852EA","佐敦廟街","九龍油尖旺區佐敦廟街271號華興大廈地下（連閣樓）"]]],["九龍","油麻地",[["852BB","油麻地金華大廈","九龍油尖旺區油麻地廣東道831號金華大廈B座地下B1舖"]]],["九龍","太子",[["852BA","太子汝洲街","九龍油尖旺區太子汝州街58號地下"],["852BF","太子基隆街","九龍油尖旺區太子基隆街19號地下"],["852BDL","太子大南街","九龍油尖旺區太子大南街24, 24A及26號地下A舖"]]],["九龍","旺角",[["852BD","旺角福全街","九龍油尖旺區旺角福全街福康大樓17-19號地下AB1舖"],["852BE","旺角黑布街","九龍油尖旺區旺角黑布街15號地舖"],["852BAL","旺角富榮花園","九龍油尖旺區旺角海泓道富榮花園2期地下38號舖"],["852GLPM","旺角家樂坊","九龍油尖旺區旺角登打士街56號家樂坊（柏裕）16樓1626室"]]],["九龍","尖沙咀",[["852E","尖沙咀余仁生中心","九龍油尖旺區尖沙咀漆咸道南11-15號余仁生中心地下A, B及C舖"],["852EB","尖沙咀南洋中心","九龍油尖旺區東部麽地道75號南洋中心UG層21&22室"],["852EE","尖沙咀漆咸圍","九龍油尖旺區尖沙咀漆咸圍10-12號意公寓地下商舖"],["852ED","尖沙咀力寶太陽廣場","九龍油尖旺區尖沙咀廣東道28號力寶太陽廣場310室"],["852Z252","尖沙咀西九龍高鐵","九龍油尖旺區尖沙咀香港西九龍站G層WEK G-5號舖"]]],["九龍","大角咀",[["852BFL","大角咀中興樓","九龍油尖旺區大角咀中匯街41號中興樓地下12號舖"]]],["九龍","九龍灣",[["852H","九龍灣同力工業中心","九龍觀塘區九龍灣臨興街19號同力工業中心B座地下"],["852HB","九龍灣環球工商大廈","九龍觀塘區九龍灣常悅街20號環球工商大廈地下4A號舖"],["852HC","九龍灣榮發工廈","九龍觀塘區九龍灣宏泰道12號榮發工業大廈地下5號舖"],["852HBL","九龍灣得寶商場","九龍觀塘區九龍灣牛頭角道3號得寶商場1樓209號舖"],["852Z401","九龍灣麗晶花園","九龍觀塘區九龍灣宏光道80號麗晶花園2樓211號舖"]]],["九龍","觀塘",[["852C","觀塘豐業大廈","九龍觀塘區觀塘偉業街170號豐業工業大廈B地舖"],["852CAB","觀塘鴻圖工廈","九龍觀塘區觀塘鴻圖道80號鴻圖工業大廈地下1號舖"],["852CAC","觀塘友聯大廈","九龍觀塘區觀塘巧明街112號友聯大廈地倉"],["852CH","觀塘金凱工廈","九龍觀塘區觀塘鴻圖道58號金凱工業大廈地下"],["852HD","觀塘振邦工廈","九龍觀塘區觀塘偉業街103號振邦工業大廈地下"],["852YMCM","觀塘裕民中心","九龍觀塘區牛頭角牛頭角道300-302號裕民中心地下53號舖"],["852Z151","觀塘泓富廣場","九龍觀塘區觀塘成業街6號泓富廣場7樓708室"]]],["九龍","秀茂坪",[["852Z152","秀茂坪寶達商場","九龍觀塘區秀茂坪寶達邨寶達商場P1樓108號"],["852CNL","秀茂坪安達商場","九龍觀塘區秀茂坪安達邨安達商場地下低層LG21號舖"]]],["九龍","油塘",[["852CAD","油塘味千集團大廈","九龍觀塘區油塘仁宇圍味千集團大厦B座地庫（蔚藍東岸對面）"],["852AJL","油塘大本型","九龍觀塘區油塘大本型2樓229號舖"]]],["九龍","藍田",[["852ACL","藍田匯景廣場","九龍觀塘區藍田匯景道8號匯景廣場3樓4A20-22號舖"]]],["九龍","啟德",[["852Z403","啟德零售館","九龍九龍城區啟德啟德體育園零售館2期2樓M2-205室舖"]]],["九龍","荔枝角",[["852D","荔枝角順昌工廈","九龍深水埗區荔枝角永康街24-26號順昌工業大廈地下A舖"],["852DB","荔枝角福源廣場","九龍深水埗區荔枝角永康街37號福源廣場地下A2舖"],["852NC","荔枝角麗昌工廠大廈","九龍深水埗區荔枝角青山道479-479A號麗昌工廠大廈地下3號舖"],["852DCL","荔枝角泓景匯","九龍深水埗區荔枝角荔枝角道863號泓景台泓景匯地下2A舖"]]],["九龍","長沙灣",[["852DA","長沙灣楊耀松","九龍長沙灣長順街19號楊耀松第六工業大廈地下A鋪"]]],["九龍","石硤尾",[["852WCLM","石硤尾偉智里","九龍深水埗區石硤尾偉智裡2號金玉大廈地下222號舖"]]],["九龍","深水埗",[["852DDL","深水埗青山道","九龍深水埗區深水埗青山道143號地下"],["852Z201","深水埗南昌港鐵","九龍深水埗區南昌站NAC 22-23號舖（非入閘區）"]]],["九龍","紅磡",[["852K","紅磡恆豐工廈","九龍九龍城區紅磡鶴園街2G號恆豐工業大廈2期地下A2室"],["852KEL","紅磡黃埔花園","九龍九龍城區紅磡黃埔花園12期地庫9A及9B號舖"]]],["九龍","九龍城",[["852Z253","九龍城太子道西","九龍九龍城區九龍城太子道西368-374號龍珠樓地下"]]],["九龍","何文田",[["852KBL","何文田愛民邨康民樓","九龍九龍城區何文田忠孝街60號愛民邨康民樓（C座）地下5號舖"]]],["九龍","土瓜灣",[["852KDL","土瓜灣興基豪園","九龍九龍城區土瓜灣炮仗街178號興基豪園地下B舖"],["852KFL","土瓜灣樂民新邨","九龍九龍城區土瓜灣樂民新邨G座平台地下126號舖（連閣樓）"]]],["九龍","九龍塘",[["852Z051","九龍塘又一城","九龍九龍城區九龍塘達之路80號又一城地下G36C號舖(近的士站旁)"]]],["新界","葵涌",[["852L","葵涌禎昌工廈","新界葵青區葵涌大連排道葵昌路1-7號禎昌工業大廈地下C舖"],["852LA","葵涌和豐工廈","新界葵青區葵涌打磚坪街68號和豐工業中心地下6號6B室"],["852LB","葵涌鍾意恆勝中心","新界葵青區葵涌貨櫃碼頭路71-75號鍾意恆勝中心地下3室"],["852LC","葵涌嘉慶中心","新界葵青區葵涌嘉慶路5-9號嘉慶中心地下B鋪"],["852LAL","葵涌恒景商場","新界葵青區葵涌榮芳路9號恒景花園恒景商場地下G16舖"],["852LBL","葵涌大隴街葵都大廈","新界葵青區葵涌大隴街129-151號葵都大廈地下7號舖"]]],["新界","荔景",[["852DEL","荔景邨明景樓","新界葵青區荔景邨明景樓地下4號舖"]]],["新界","青衣",[["852GH","青衣工業中心","新界青衣長隆街青衣工業中心1期B座地下G樓B2室"],["852Z352","青衣港鐵","新界葵青區青衣港鐵站機場快線大堂U2層14-15號舖"]]],["新界","火炭",[["852F","沙田美高工廈","新界沙田區火炭坳背灣街53-55號美高工業大廈地下B室"],["852FH","華樂工業中心","新界沙田區火炭牛湖托街華樂工業中心2期UG樓C5室"]]],["新界","沙田",[["852FB","沙田新貿中心","新界沙田區沙田安平街6號新貿中心B座地下7號"],["852FE","沙田工業中心","新界沙田區沙田源順圍5-7號沙田工業中心B座地下16室"],["852FSL","沙田第一城樂薈","新界沙田區沙田百得街置富第一城樂薈地下G41號舖"],["852NAL","沙田乙明邨明信樓","新界沙田區沙田乙明邨街3號明信樓地下51號舖"],["852NJL","沙田瀝源邨華豐樓","新界沙田區沙田瀝源街6號瀝源邨華豐樓地下ST5號舖"]]],["新界","大圍",[["852FEL","大圍海福花園","新界沙田區大圍積運街2-8號海福花園地下16A及17號舖"],["852FVL","大圍雲疊花園商場","新界沙田區大圍富田里雲疊花園商場地下3A號舖"],["852NBL","大圍顯徑商場","新界沙田區沙田車公廟道69號顯徑邨顯徑商場1樓203號舖"]]],["新界","馬鞍山",[["852FDL","馬鞍山新港城中心","新界沙田區馬鞍山新港城中心大街地下G-3／68B號舖"],["852FUL","馬鞍山WeGoMall","新界沙田區馬鞍山保泰街16號WeGoMall地下G09舖"]]],["新界","荃灣",[["852G","荃灣匯力工業中心","新界荃灣區荃灣沙咀道26-38號匯力工業中心地下7及8B舖"],["852GA","荃灣金銘聯合中心","新界荃灣區荃灣楊屋道127-135號金銘聯合中心地下"],["852Z355","荃灣南豐中心","新界荃灣區荃灣西樓角路64-98號及荃灣青山公路264-298號南豐中心807-808室"]]],["新界","屯門",[["852U","屯門凱昌工廈","新界屯門區屯門河田街4號凱昌工業大廈地下F舖"],["852UC","屯門永發工廈","新界屯門區屯門建群路3號永發工業大廈地下B室"],["852UD","屯門萬能閣","新界屯門區屯門海榮路9號萬能閣地下01室"],["852Z661","屯門時代廣場","新界屯門區屯門時代廣場北翼2樓32號舖"],["852FFL","屯門盈豐商場","新界屯門區屯門良德街9號盈豐商場地下A13號舖"],["852FNL","屯門富泰商場","新界屯門區屯門富泰邨富泰商場1樓102B舖"],["852UAL","屯門美樂花園商場","新界屯門區屯門碼頭美樂花園商場65號舖"],["852TCSM","屯門井財街","新界屯門區屯門井財街11號仁愛大廈地下9號舖"],["852Z660","屯門愛定商場","新界屯門鄉事會路2A號愛定邨愛定商場3樓N-313號舖"]]],["新界","元朗",[["852UAA","元朗麗新元朗中心","新界元朗區元朗宏業東街27號麗新元朗中心地下12C"],["852UAB","元朗雄偉工廈","新界元朗區元朗喜業街1-5號雄偉工業大廈地下F室"],["852Z701","元朗安景樓","新界元朗區元朗合益路81-97號安景樓地下A舖"],["852FLL","元朗同發大廈","新界元朗區元朗屏會街9號同發大廈地下F舖連閣樓"],["852Z662","洪水橋德祥樓","新界元朗區元朗洪水橋大街1號德祥樓地下25, 26A及12B號舖"],["852UFL","元朗好順利大廈","新界元朗區元朗鳯攸南街9號好順利大廈地下79號舖"],["852UGL","元朗安泰樓","新界元朗區元朗安興街59-67號安泰樓地下3號舖"],["852UHL","元朗萬金中心","新界元朗區元朗水車館街28號萬金中心地下23舖"]]],["新界","天水圍",[["852FBL","天水圍天瑞商場","新界元朗區天水圍天瑞邨天瑞商場地下24-25號舖"],["852UCL","天水圍天澤商場","新界元朗區天水圍天瑞路71-77號天澤商場3樓310舖"],["852UJL","天水圍天一商城","新界元朗區天水圍天秀路8號天一商城3樓3007號舖"]]],["新界","大埔",[["852AA","大埔同茂坊","新界大埔區大埔同茂坊1及3號北翼地舖"],["852FCL","大埔昌運中心","新界大埔區大埔安慈路4號昌運中心地下A5舖"],["852NLL","大埔富善商場","新界大埔區大埔富善商場1樓F122B舖"]]],["新界","粉嶺",[["852FHL","粉嶺祥華邨祥頌樓","新界北區粉嶺新運路38號祥華邨祥頌樓G111-112舖"],["852NFL","粉嶺和泰街","新界北區粉嶺聯和墟和泰街17號地下A舖"],["852Z011","粉嶺花都廣場","新界北區粉嶺百和路88號花都廣場廣都地下103舖"],["852Z010","粉嶺皇后山邨","新界北區粉嶺皇后山商場地下7號舖"]]],["新界","上水",[["852FTL","上水彩園邨彩珠樓","新界北區上水彩園路彩園邨彩珠樓地下117號舖"],["852NDL","上水符興街","新界北區上水符興街4號地下"]]],["新界","將軍澳",[["852AAL","將軍澳茵怡花園","新界西貢區將軍澳貿泰路8號茵怡花園第1座地下6號舖"],["852ABL","將軍澳寶盈花園商場","新界西貢區將軍澳唐俊街11號寶盈花園商場一樓S21-S21A號舖"],["852CLL","將軍澳尚德廣場","新界西貢區將軍澳唐明街2號尚德邨尚德廣場2樓215號舖"],["852HHUM","坑口南豐廣場","新界西貢區將軍澳培成路8號南豐廣場1樓B28-B31舖"],["852Z101","將軍澳康城","新界西貢區將軍澳康城路1號THE LOHAS康城商場3樓340舖"]]],["新界","調景嶺",[["852Z102","調景嶺維景灣畔","新界西貢區調景嶺澳景路88號維景灣畔3期低層地下2樓A1號舖"]]],["新界","西貢",[["852SKL","西貢宜春街","新界西貢區西貢宜春街66號地下10號舖"]]],["新界","東涌",[["852GBL","東涌逸東商場","新界離島區東涌逸東街8號逸東邨逸東商場2樓201號舖"]]]];
+   格式：[區域, [[十八區之一, [[點碼, 站名, 地址], ...]], ...]] */
+const SF_POINTS = [["香港島",[["中西區",[["852M","上環文樂商廈","香港島中西區中上環文咸東街91號文樂商業大廈地下A號舖"],["852MD","上環嘉安大廈","香港島中西區上環新街市街15-27號，干諾道西8-14號嘉安大廈地下15號舖"],["852MB","中環勝基中心","香港島中西區中環皇后大道中208號勝基中心地下D舖"],["852MA","西營盤兆祥坊","香港島中西區西營盤朝光街4A號兆祥坊A2地下"],["852Z502","西環恒裕大廈","香港島中西區西環堅尼地城加多近街45-55號恒裕大廈地下3及4號舖"],["852Z501","西環曉暉大廈","香港島中西區西環卑路乍街1L-1Q號曉暉大廈地下1號"]]],["灣仔區",[["852T","灣仔文石大廈","香港島灣仔區灣仔謝斐道404-406號文石大廈地下A及B號舖"],["852TA","灣仔莊士敦大樓","香港島灣仔區灣仔聯發街9, 11-13號莊士敦大樓地下D舖"],["852TC","灣仔謝菲道","香港島灣仔區灣仔謝菲道182號地下"],["852TD","銅鑼灣希雲街","香港島灣仔區銅鑼灣希雲街15號地下"]]],["東區",[["852P","炮台山海城洋樓","香港島東區炮台山威非路道1-1B號,電氣道141-155號海城洋樓地下E舖"],["852PB","柴灣益高工廈","香港島東區柴灣嘉業街10號益高工業大廈地下B室"],["852PCL","柴灣國貿中心","香港島東區柴灣祥利街29號國貿中心5樓1室"],["852PC","筲箕灣新高聲工廈","香港島東區筲箕灣阿公岩村道6號新高聲工業大廈地下1號舖"],["852PAL","筲箕灣天悅廣場","香港島東區筲箕灣南康街17號天悅筲箕灣廣場1樓1142及1143號舖"],["852Z552","小西灣富景花園","香港島東區小西灣小西灣道18號富景花園商場1樓173號舖&128號舖"],["852PD","北角錦屏街","香港島東區北角錦屏街59&61號東發大廈D座地下19&20號舖"],["852PDL","北角國都廣場","香港島東區北角英皇道255號國都廣場2樓202及203號舖"],["852NPTM","北角豐富商場","香港島東區北角英皇道480號豐富商場地下8號舖"],["852PGL","西灣河興民街","香港島東區西灣河興民街28-36號地下E舖A部份"]]],["南區",[["852TB","黃竹坑益年工廈","香港島南區黃竹坑香業道6號及業發街6號益年工業大廈地下A2號舖"],["852TE","黃竹坑保濟工廈","香港島南區黃竹坑黃竹坑道28號保濟工業大廈地下A室"],["852TAL","香港仔富嘉工廈","香港島南區香港仔大道234號富嘉工業大廈9樓6室"],["852TBL","香港仔華富邨華安樓","香港島南區薄扶林華富道18號華富（一）邨華安樓119號舖"],["852TCL","鴨脷洲利是大廈","香港島南區鴨脷洲大街57-63號利是大廈地下A舖"],["852Z601","鴨脷洲海怡西商場","香港島南區鴨脷洲海怡路12A號海怡西商場209D舖"]]]]],["九龍",[["油尖旺區",[["852EA","佐敦廟街","九龍油尖旺區佐敦廟街271號華興大廈地下（連閣樓）"],["852BB","油麻地金華大廈","九龍油尖旺區油麻地廣東道831號金華大廈B座地下B1舖"],["852BA","太子汝洲街","九龍油尖旺區太子汝州街58號地下"],["852BF","太子基隆街","九龍油尖旺區太子基隆街19號地下"],["852BDL","太子大南街","九龍油尖旺區太子大南街24, 24A及26號地下A舖"],["852BD","旺角福全街","九龍油尖旺區旺角福全街福康大樓17-19號地下AB1舖"],["852BE","旺角黑布街","九龍油尖旺區旺角黑布街15號地舖"],["852BAL","旺角富榮花園","九龍油尖旺區旺角海泓道富榮花園2期地下38號舖"],["852GLPM","旺角家樂坊","九龍油尖旺區旺角登打士街56號家樂坊（柏裕）16樓1626室"],["852E","尖沙咀余仁生中心","九龍油尖旺區尖沙咀漆咸道南11-15號余仁生中心地下A, B及C舖"],["852EB","尖沙咀南洋中心","九龍油尖旺區東部麽地道75號南洋中心UG層21&22室"],["852EE","尖沙咀漆咸圍","九龍油尖旺區尖沙咀漆咸圍10-12號意公寓地下商舖"],["852ED","尖沙咀力寶太陽廣場","九龍油尖旺區尖沙咀廣東道28號力寶太陽廣場310室"],["852Z252","尖沙咀西九龍高鐵","九龍油尖旺區尖沙咀香港西九龍站G層WEK G-5號舖"],["852BFL","大角咀中興樓","九龍油尖旺區大角咀中匯街41號中興樓地下12號舖"]]],["深水埗區",[["852D","荔枝角順昌工廈","九龍深水埗區荔枝角永康街24-26號順昌工業大廈地下A舖"],["852DB","荔枝角福源廣場","九龍深水埗區荔枝角永康街37號福源廣場地下A2舖"],["852NC","荔枝角麗昌工廠大廈","九龍深水埗區荔枝角青山道479-479A號麗昌工廠大廈地下3號舖"],["852DCL","荔枝角泓景匯","九龍深水埗區荔枝角荔枝角道863號泓景台泓景匯地下2A舖"],["852DA","長沙灣楊耀松","九龍長沙灣長順街19號楊耀松第六工業大廈地下A鋪"],["852WCLM","石硤尾偉智里","九龍深水埗區石硤尾偉智裡2號金玉大廈地下222號舖"],["852DDL","深水埗青山道","九龍深水埗區深水埗青山道143號地下"],["852Z201","深水埗南昌港鐵","九龍深水埗區南昌站NAC 22-23號舖（非入閘區）"]]],["九龍城區",[["852Z403","啟德零售館","九龍九龍城區啟德啟德體育園零售館2期2樓M2-205室舖"],["852K","紅磡恆豐工廈","九龍九龍城區紅磡鶴園街2G號恆豐工業大廈2期地下A2室"],["852KEL","紅磡黃埔花園","九龍九龍城區紅磡黃埔花園12期地庫9A及9B號舖"],["852Z253","九龍城太子道西","九龍九龍城區九龍城太子道西368-374號龍珠樓地下"],["852KBL","何文田愛民邨康民樓","九龍九龍城區何文田忠孝街60號愛民邨康民樓（C座）地下5號舖"],["852KDL","土瓜灣興基豪園","九龍九龍城區土瓜灣炮仗街178號興基豪園地下B舖"],["852KFL","土瓜灣樂民新邨","九龍九龍城區土瓜灣樂民新邨G座平台地下126號舖（連閣樓）"],["852Z051","九龍塘又一城","九龍九龍城區九龍塘達之路80號又一城地下G36C號舖(近的士站旁)"]]],["黃大仙區",[["852J","新蒲崗福和工廈","九龍黃大仙區新蒲崗雙喜街5號福和工業大廈地下"],["852HAL","黃大仙豪苑","九龍黃大仙區黃大仙龍翔道110號豪苑地下29A舖"],["852HCL","黃大仙竹園廣場","九龍黃大仙區黃大仙竹園路15號竹園南邨竹園廣場2樓S215A舖"],["852Z402","慈雲山中心","九龍黃大仙區慈雲山毓華街23號慈雲山中心4樓410B舖"]]],["觀塘區",[["852H","九龍灣同力工業中心","九龍觀塘區九龍灣臨興街19號同力工業中心B座地下"],["852HB","九龍灣環球工商大廈","九龍觀塘區九龍灣常悅街20號環球工商大廈地下4A號舖"],["852HC","九龍灣榮發工廈","九龍觀塘區九龍灣宏泰道12號榮發工業大廈地下5號舖"],["852HBL","九龍灣得寶商場","九龍觀塘區九龍灣牛頭角道3號得寶商場1樓209號舖"],["852Z401","九龍灣麗晶花園","九龍觀塘區九龍灣宏光道80號麗晶花園2樓211號舖"],["852C","觀塘豐業大廈","九龍觀塘區觀塘偉業街170號豐業工業大廈B地舖"],["852CAB","觀塘鴻圖工廈","九龍觀塘區觀塘鴻圖道80號鴻圖工業大廈地下1號舖"],["852CAC","觀塘友聯大廈","九龍觀塘區觀塘巧明街112號友聯大廈地倉"],["852CH","觀塘金凱工廈","九龍觀塘區觀塘鴻圖道58號金凱工業大廈地下"],["852HD","觀塘振邦工廈","九龍觀塘區觀塘偉業街103號振邦工業大廈地下"],["852YMCM","觀塘裕民中心","九龍觀塘區牛頭角牛頭角道300-302號裕民中心地下53號舖"],["852Z151","觀塘泓富廣場","九龍觀塘區觀塘成業街6號泓富廣場7樓708室"],["852Z152","秀茂坪寶達商場","九龍觀塘區秀茂坪寶達邨寶達商場P1樓108號"],["852CNL","秀茂坪安達商場","九龍觀塘區秀茂坪安達邨安達商場地下低層LG21號舖"],["852CAD","油塘味千集團大廈","九龍觀塘區油塘仁宇圍味千集團大厦B座地庫（蔚藍東岸對面）"],["852AJL","油塘大本型","九龍觀塘區油塘大本型2樓229號舖"],["852ACL","藍田匯景廣場","九龍觀塘區藍田匯景道8號匯景廣場3樓4A20-22號舖"]]]]],["新界",[["荃灣區",[["852G","荃灣匯力工業中心","新界荃灣區荃灣沙咀道26-38號匯力工業中心地下7及8B舖"],["852GA","荃灣金銘聯合中心","新界荃灣區荃灣楊屋道127-135號金銘聯合中心地下"],["852Z355","荃灣南豐中心","新界荃灣區荃灣西樓角路64-98號及荃灣青山公路264-298號南豐中心807-808室"]]],["屯門區",[["852U","屯門凱昌工廈","新界屯門區屯門河田街4號凱昌工業大廈地下F舖"],["852UC","屯門永發工廈","新界屯門區屯門建群路3號永發工業大廈地下B室"],["852UD","屯門萬能閣","新界屯門區屯門海榮路9號萬能閣地下01室"],["852Z661","屯門時代廣場","新界屯門區屯門時代廣場北翼2樓32號舖"],["852FFL","屯門盈豐商場","新界屯門區屯門良德街9號盈豐商場地下A13號舖"],["852FNL","屯門富泰商場","新界屯門區屯門富泰邨富泰商場1樓102B舖"],["852UAL","屯門美樂花園商場","新界屯門區屯門碼頭美樂花園商場65號舖"],["852TCSM","屯門井財街","新界屯門區屯門井財街11號仁愛大廈地下9號舖"],["852Z660","屯門愛定商場","新界屯門鄉事會路2A號愛定邨愛定商場3樓N-313號舖"]]],["元朗區",[["852UAA","元朗麗新元朗中心","新界元朗區元朗宏業東街27號麗新元朗中心地下12C"],["852UAB","元朗雄偉工廈","新界元朗區元朗喜業街1-5號雄偉工業大廈地下F室"],["852Z701","元朗安景樓","新界元朗區元朗合益路81-97號安景樓地下A舖"],["852FLL","元朗同發大廈","新界元朗區元朗屏會街9號同發大廈地下F舖連閣樓"],["852Z662","洪水橋德祥樓","新界元朗區元朗洪水橋大街1號德祥樓地下25, 26A及12B號舖"],["852UFL","元朗好順利大廈","新界元朗區元朗鳯攸南街9號好順利大廈地下79號舖"],["852UGL","元朗安泰樓","新界元朗區元朗安興街59-67號安泰樓地下3號舖"],["852UHL","元朗萬金中心","新界元朗區元朗水車館街28號萬金中心地下23舖"],["852FBL","天水圍天瑞商場","新界元朗區天水圍天瑞邨天瑞商場地下24-25號舖"],["852UCL","天水圍天澤商場","新界元朗區天水圍天瑞路71-77號天澤商場3樓310舖"],["852UJL","天水圍天一商城","新界元朗區天水圍天秀路8號天一商城3樓3007號舖"]]],["北區",[["852FHL","粉嶺祥華邨祥頌樓","新界北區粉嶺新運路38號祥華邨祥頌樓G111-112舖"],["852NFL","粉嶺和泰街","新界北區粉嶺聯和墟和泰街17號地下A舖"],["852Z011","粉嶺花都廣場","新界北區粉嶺百和路88號花都廣場廣都地下103舖"],["852Z010","粉嶺皇后山邨","新界北區粉嶺皇后山商場地下7號舖"],["852FTL","上水彩園邨彩珠樓","新界北區上水彩園路彩園邨彩珠樓地下117號舖"],["852NDL","上水符興街","新界北區上水符興街4號地下"]]],["大埔區",[["852AA","大埔同茂坊","新界大埔區大埔同茂坊1及3號北翼地舖"],["852FCL","大埔昌運中心","新界大埔區大埔安慈路4號昌運中心地下A5舖"],["852NLL","大埔富善商場","新界大埔區大埔富善商場1樓F122B舖"]]],["沙田區",[["852F","沙田美高工廈","新界沙田區火炭坳背灣街53-55號美高工業大廈地下B室"],["852FH","華樂工業中心","新界沙田區火炭牛湖托街華樂工業中心2期UG樓C5室"],["852FB","沙田新貿中心","新界沙田區沙田安平街6號新貿中心B座地下7號"],["852FE","沙田工業中心","新界沙田區沙田源順圍5-7號沙田工業中心B座地下16室"],["852FSL","沙田第一城樂薈","新界沙田區沙田百得街置富第一城樂薈地下G41號舖"],["852NAL","沙田乙明邨明信樓","新界沙田區沙田乙明邨街3號明信樓地下51號舖"],["852NJL","沙田瀝源邨華豐樓","新界沙田區沙田瀝源街6號瀝源邨華豐樓地下ST5號舖"],["852FEL","大圍海福花園","新界沙田區大圍積運街2-8號海福花園地下16A及17號舖"],["852FVL","大圍雲疊花園商場","新界沙田區大圍富田里雲疊花園商場地下3A號舖"],["852NBL","大圍顯徑商場","新界沙田區沙田車公廟道69號顯徑邨顯徑商場1樓203號舖"],["852FDL","馬鞍山新港城中心","新界沙田區馬鞍山新港城中心大街地下G-3／68B號舖"],["852FUL","馬鞍山WeGoMall","新界沙田區馬鞍山保泰街16號WeGoMall地下G09舖"]]],["西貢區",[["852AAL","將軍澳茵怡花園","新界西貢區將軍澳貿泰路8號茵怡花園第1座地下6號舖"],["852ABL","將軍澳寶盈花園商場","新界西貢區將軍澳唐俊街11號寶盈花園商場一樓S21-S21A號舖"],["852CLL","將軍澳尚德廣場","新界西貢區將軍澳唐明街2號尚德邨尚德廣場2樓215號舖"],["852HHUM","坑口南豐廣場","新界西貢區將軍澳培成路8號南豐廣場1樓B28-B31舖"],["852Z101","將軍澳康城","新界西貢區將軍澳康城路1號THE LOHAS康城商場3樓340舖"],["852Z102","調景嶺維景灣畔","新界西貢區調景嶺澳景路88號維景灣畔3期低層地下2樓A1號舖"],["852SKL","西貢宜春街","新界西貢區西貢宜春街66號地下10號舖"]]],["葵青區",[["852L","葵涌禎昌工廈","新界葵青區葵涌大連排道葵昌路1-7號禎昌工業大廈地下C舖"],["852LA","葵涌和豐工廈","新界葵青區葵涌打磚坪街68號和豐工業中心地下6號6B室"],["852LB","葵涌鍾意恆勝中心","新界葵青區葵涌貨櫃碼頭路71-75號鍾意恆勝中心地下3室"],["852LC","葵涌嘉慶中心","新界葵青區葵涌嘉慶路5-9號嘉慶中心地下B鋪"],["852LAL","葵涌恒景商場","新界葵青區葵涌榮芳路9號恒景花園恒景商場地下G16舖"],["852LBL","葵涌大隴街葵都大廈","新界葵青區葵涌大隴街129-151號葵都大廈地下7號舖"],["852DEL","荔景邨明景樓","新界葵青區荔景邨明景樓地下4號舖"],["852GH","青衣工業中心","新界青衣長隆街青衣工業中心1期B座地下G樓B2室"],["852Z352","青衣港鐵","新界葵青區青衣港鐵站機場快線大堂U2層14-15號舖"]]],["離島區",[["852GBL","東涌逸東商場","新界離島區東涌逸東街8號逸東邨逸東商場2樓201號舖"]]]]]];
 
 const $ = s => document.querySelector(s);
 const money = n => `${SHOP.currency} ${n.toLocaleString("en-HK")}`;
@@ -452,13 +479,11 @@ function renderCheckout(){
     <label for="coEmail">電郵 *<input id="coEmail" type="email" inputmode="email" autocomplete="email" required placeholder="訂單確認會寄到呢個電郵"></label>
     <label for="coShip">送遞方式（只限香港，順豐速運）
       <select id="coShip">${SHOP.shipping.map(s=>`<option value="${s.id}">${s.label}${shipFee(s)?` (+${money(shipFee(s))})`:"（免運費）"}</option>`).join("")}</select></label>
-    <div class="sfpick" id="sfPick" hidden>
-      <div class="sfpick-head"><span>選擇順豐站 *（上下滑動）</span><button type="button" class="linkish" id="sfOther">用智能櫃 / 便利店點碼</button></div>
-      <div class="wheels"><div class="wheel-band"></div>
-        <div class="wheel" id="wArea" tabindex="0" role="listbox" aria-label="地區"></div>
-        <div class="wheel" id="wStation" tabindex="0" role="listbox" aria-label="順豐站"></div>
-      </div>
-      <div class="sfpick-detail" id="sfDetail" aria-live="polite"></div>
+    <div class="sfpick" id="sfPick" hidden style="display:grid;gap:8px">
+      <span style="font-size:12px;color:var(--ink-soft)">順豐站自取點 *</span>
+      <button type="button" class="sfbtn empty" id="sfOpen"><span id="sfBtnText">選擇區域及自提點</span><i>›</i></button>
+      <div class="sfsum" id="sfSum"></div>
+      <button type="button" class="linkish" id="sfOther">用智能櫃 / 便利店點碼</button>
     </div>
     <label for="coAddr" id="coAddrWrap"><span id="coAddrLabel">收件地址 *</span><textarea id="coAddr" required placeholder="地區、街道、大廈、樓層及單位"></textarea></label>
     <div><div style="font-size:12px;color:var(--ink-soft);margin-bottom:6px">付款方式</div>
@@ -476,6 +501,7 @@ function renderCheckout(){
   const addrSync = () => {
     const s=SHOP.shipping.find(x=>x.id===$("#coShip").value), pick = s.id==="sf-pick";
     $("#sfPick").hidden = !pick;
+    $("#sfOpen").hidden = $("#sfSum").hidden = sfMode!=="wheel";
     $("#coAddrWrap").hidden = pick && sfMode==="wheel";
     $("#coAddrLabel").textContent = pick ? "智能櫃 / 便利店點碼 *" : (s.addrLabel||"收件地址 *");
     $("#coAddr").placeholder = pick ? "例如 H852PA08P（可於順豐 App 查詢）" : (s.addrHint||"");
@@ -487,31 +513,40 @@ function renderCheckout(){
   $("#sfOther").addEventListener("click", () => { sfMode = sfMode==="wheel" ? "code" : "wheel"; $("#coAddr").value = sfMode==="wheel" ? (sfSel||"") : ""; addrSync(); if(sfMode==="code") $("#coAddr").focus(); });
   foot(); addrSync(); $("#coShip").addEventListener("change",()=>{foot();addrSync();});
 }
-/* 滾輪選擇器（好似校時間咁） */
+/* 滾輪選擇器（好似 iPhone 校鬧鐘咁） */
 function makeWheel(el, onChange){
-  const ROW = 38; let items = [], cur = -1, t = null, raf = 0;
+  const ROW = 40; let n = 0, cur = -1, t = null, raf = 0;
   const paint = () => { raf = 0; const mid = el.scrollTop + el.clientHeight/2;
-    for(const n of el.children){ const d = (n.offsetTop + ROW/2 - mid)/ROW, a = Math.min(Math.abs(d),3);
-      n.style.transform = `rotateX(${(-d*20).toFixed(1)}deg)`; n.style.opacity = (1 - a*.3).toFixed(2);
-      n.setAttribute("aria-selected", Math.abs(d)<.5); } };
-  const settle = () => { const i = Math.max(0, Math.min(items.length-1, Math.round(el.scrollTop/ROW)));
-    if(i!==cur){ cur = i; onChange(i); } };
-  el.addEventListener("scroll", () => { if(!raf) raf = requestAnimationFrame(paint); clearTimeout(t); t = setTimeout(settle, 110); }, {passive:true});
-  el.addEventListener("click", e => { const n = e.target.closest(".wi"); if(n) el.scrollTo({top:+n.dataset.i*ROW, behavior:"smooth"}); });
-  el.addEventListener("keydown", e => { if(e.key!=="ArrowDown"&&e.key!=="ArrowUp") return; e.preventDefault();
-    const i = Math.max(0, Math.min(items.length-1, cur + (e.key==="ArrowDown"?1:-1))); el.scrollTo({top:i*ROW, behavior:"smooth"}); });
-  return { set(list, i=0){ items = list; cur = -1;
-      el.innerHTML = list.map((h,k)=>`<div class="wi" role="option" data-i="${k}">${h}</div>`).join("");
-      el.scrollTop = i*ROW; paint(); settle(); } };
+    for(const c of el.children){ const d = (c.offsetTop + ROW/2 - mid)/ROW, a = Math.min(Math.abs(d), 3.2);
+      c.style.transform = `rotateX(${(-d*21).toFixed(1)}deg) scale(${(1 - a*.07).toFixed(3)})`;
+      c.style.opacity = Math.max(.12, 1 - a*.3).toFixed(2); c.setAttribute("aria-selected", Math.abs(d) < .5); } };
+  const settle = () => { const i = Math.max(0, Math.min(n-1, Math.round(el.scrollTop/ROW))); if(i!==cur){ cur = i; onChange(i); } };
+  el.addEventListener("scroll", () => { if(!raf) raf = requestAnimationFrame(paint); clearTimeout(t); t = setTimeout(settle, 90); }, {passive:true});
+  el.addEventListener("click", e => { const c = e.target.closest(".wi"); if(c) el.scrollTo({top:+c.dataset.i*ROW, behavior:"smooth"}); });
+  el.addEventListener("keydown", e => { if(e.key!=="ArrowDown" && e.key!=="ArrowUp") return; e.preventDefault();
+    el.scrollTo({top:Math.max(0, Math.min(n-1, cur + (e.key==="ArrowDown"?1:-1)))*ROW, behavior:"smooth"}); });
+  return {
+    set(labels, i=0){ n = labels.length; cur = -1;
+      el.innerHTML = labels.map((h,k)=>`<div class="wi" role="option" data-i="${k}"><span>${h}</span></div>`).join("");
+      el.scrollTop = i*ROW; paint(); settle(); },
+    refresh(){ paint(); }, get index(){ return cur; } };
 }
+const SF = { r:0, d:0, s:0, picked:null };
+function sfStation(){ return SF_POINTS[SF.r][1][SF.d][1][SF.s]; }
 function initSfPicker(onPick){
-  const A = $("#wArea"), S = $("#wStation"); let area = 0;
-  const show = j => { const [code,name,addr] = SF_POINTS[area][2][j];
-    $("#sfDetail").innerHTML = `<b>${code}</b>${name}順豐站<br>${addr}`;
-    onPick(`${code} ${name}順豐站｜${addr}`); };
-  const ws = makeWheel(S, show);
-  const wa = makeWheel(A, i => { area = i; const ar = SF_POINTS[i][1]; ws.set(SF_POINTS[i][2].map(p=>`<span>${p[1].startsWith(ar)&&p[1].length>ar.length+1 ? p[1].slice(ar.length) : p[1]}</span>`)); });
-  wa.set(SF_POINTS.map(([reg,ar])=>`<small>${reg.replace("香港島","港島")}</small><span>${ar}</span>`));
+  const W = { st: makeWheel($("#wStation"), i => { SF.s = i; const [c,nm,ad] = sfStation(); $("#sfDetail").innerHTML = `<b>${c}</b>${nm}順豐站<br>${ad}`; }) };
+  W.d = makeWheel($("#wDist"), i => { SF.d = i; W.st.set(SF_POINTS[SF.r][1][i][1].map(x=>x[1]), W._s ?? 0); W._s = undefined; });
+  W.r = makeWheel($("#wReg"), i => { SF.r = i; W.d.set(SF_POINTS[i][1].map(x=>x[0]), W._d ?? 0); W._d = undefined; });
+  const open = () => { $("#sfVeil").classList.add("on"); $("#sfSheet").classList.add("on"); $("#sfSheet").setAttribute("aria-hidden","false");
+    const p = SF.picked; W._d = p ? p.d : 0; W._s = p ? p.s : 0; W.r.set(SF_POINTS.map(x=>x[0]), p ? p.r : 0);
+    requestAnimationFrame(()=>{ W.r.refresh(); W.d.refresh(); W.st.refresh(); $("#wReg").focus({preventScroll:true}); }); };
+  const close = () => { $("#sfVeil").classList.remove("on"); $("#sfSheet").classList.remove("on"); $("#sfSheet").setAttribute("aria-hidden","true"); $("#sfOpen").focus({preventScroll:true}); };
+  $("#sfOpen").onclick = open; $("#sfCancel").onclick = close; $("#sfVeil").onclick = close;
+  $("#sfConfirm").onclick = () => { SF.picked = { r:SF.r, d:SF.d, s:SF.s }; const [c,nm,ad] = sfStation();
+    $("#sfBtnText").textContent = `${SF_POINTS[SF.r][1][SF.d][0]} · ${nm}`; $("#sfOpen").classList.remove("empty");
+    $("#sfSum").innerHTML = `<b>${c}</b>${ad}`; onPick(`${c} ${nm}順豐站｜${ad}`); close(); };
+  $("#sfSheet").addEventListener("keydown", e => { if(e.key==="Escape"){ e.stopPropagation(); close(); } });
+  if(SF.picked){ const [c,nm,ad] = sfStation(); $("#sfBtnText").textContent = `${SF_POINTS[SF.r][1][SF.d][0]} · ${nm}`; $("#sfOpen").classList.remove("empty"); $("#sfSum").innerHTML = `<b>${c}</b>${ad}`; onPick(`${c} ${nm}順豐站｜${ad}`); }
 }
 
 function placeOrder(e){
