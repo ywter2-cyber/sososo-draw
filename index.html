@@ -303,7 +303,7 @@ const SHOP = {
   /* 付款方式：想加減就改呢度，details 係客人落單後見到嘅付款資料 */
   payments: [
     /* PayPal：將 paypalMe 改成你嘅 PayPal.Me 用戶名（paypal.me/ 後面嗰段） */
-    { id:"paypal", label:"PayPal",      details:"撳下面「前往 PayPal 付款」，金額會自動填好。\n付款時請在備註寫上訂單號碼。", paypalMe:"YuenHingChung579" }
+    { id:"paypal", label:"PayPal",      details:"請按下方「前往 PayPal 付款」，金額會自動填寫。\n付款時請在備註寫上訂單號碼。", paypalMe:"YuenHingChung579" }
   ],
   orderNote: "確認收到 PayPal 付款後，約 5 個工作天內以順豐速運寄出。有問題可以 DM IG 或 email。",
 
@@ -468,7 +468,7 @@ function renderCheckout(){
         <select id="coCode" aria-label="地區區號">${SHOP.phoneCodes.map(([c,n])=>`<option value="${c}">${n} ${c}</option>`).join("")}</select>
         <input id="coPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="電話號碼" aria-label="電話號碼" required>
       </div></div>
-    <label for="coEmail">電郵 *<input id="coEmail" type="email" inputmode="email" autocomplete="email" required placeholder="訂單確認會寄到呢個電郵"></label>
+    <label for="coEmail">電郵 *<input id="coEmail" type="email" inputmode="email" autocomplete="email" required placeholder="訂單確認將寄至此電郵"></label>
     <label for="coShip">送遞方式（只限香港，順豐速運）
       <select id="coShip">${SHOP.shipping.map(s=>`<option value="${s.id}">${s.label}${shipFee(s)?` (+${money(shipFee(s))})`:"（免運費）"}</option>`).join("")}</select></label>
     <div class="sfpick" id="sfPick" hidden style="display:grid;gap:8px">
